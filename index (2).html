@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¿Quieres ser mi Valentín?</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        overflow: hidden;
+        background: linear-gradient(135deg, #ff758c, #ff7eb3);
+        font-family: 'Arial', sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        color: white;
+        text-align: center;
+    }
+
+    h1 {
+        font-size: 2.5rem;
+        margin-bottom: 40px;
+        text-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+    }
+
+    .buttons {
+        position: relative;
+    }
+
+    button {
+        padding: 15px 30px;
+        font-size: 1.2rem;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+        margin: 10px;
+        transition: 0.3s ease;
+    }
+
+    #yesBtn {
+        background-color: #ff2e63;
+        color: white;
+    }
+
+    #yesBtn:hover {
+        transform: scale(1.1);
+    }
+
+    #noBtn {
+        background-color: white;
+        color: #ff2e63;
+        position: absolute;
+    }
+
+    .heart {
+        position: absolute;
+        width: 60px;
+        height: 60px;
+        background: red;
+        transform: rotate(-45deg);
+        animation: float 6s infinite linear;
+    }
+
+    .heart::before,
+    .heart::after {
+        content: "";
+        position: absolute;
+        width: 60px;
+        height: 60px;
+        background: red;
+        border-radius: 50%;
+    }
+
+    .heart::before {
+        top: -30px;
+        left: 0;
+    }
+
+    .heart::after {
+        left: 30px;
+        top: 0;
+    }
+
+    @keyframes float {
+        0% { top: 100%; left: 10%; }
+        50% { left: 80%; }
+        100% { top: -10%; left: 30%; }
+    }
+
+    #message {
+        margin-top: 30px;
+        font-size: 1.5rem;
+        display: none;
+    }
+</style>
+</head>
+
+<body>
+
+<h1>¿Quieres ser mi Valentín? ❤️</h1>
+
+<div class="buttons">
+    <button id="yesBtn">Sí 💖</button>
+    <button id="noBtn">No 🙈</button>
+</div>
+
+<div id="message"></div>
+
+<div class="heart"></div>
+
+<script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const message = document.getElementById("message");
+
+    // Botón "No" que se mueve cuando intentan hacer clic
+    noBtn.addEventListener("mouseover", () => {
+        const x = Math.random() * (window.innerWidth - 100);
+        const y = Math.random() * (window.innerHeight - 100);
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+    });
+
+    // Cuando dice Sí
+    yesBtn.addEventListener("click", () => {
+        message.style.display = "block";
+        message.innerHTML = "💘 Sé que dirás que sí 😌<br><br>Tenemos cita mañana a las 7pm.<br>Ponte linda y estate lista para la llamada.";
+        
+        yesBtn.style.display = "none";
+        noBtn.style.display = "none";
+    });
+</script>
+
+</body>
+</html>
